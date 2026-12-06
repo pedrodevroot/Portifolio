@@ -4,10 +4,27 @@ Portfólio em uma única tela: **React 19 + TypeScript + Vite + Tailwind CSS v4*
 **Feature-Sliced Design (FSD)**. Visual e animações inspirados em [openbot.run](https://openbot.run/pt), com as cores
 do portfólio: tema claro (branco + verde) e escuro (preto + verde), trocados no botão do topo.
 
-Conteúdo baseado no currículo 2026: desenvolvedor de software júnior na **Autaza** (visão computacional), a stack usada
-na Autaza, o **plugin para o Siemens NX** em desenvolvimento e os projetos da FATEC e freelas.
+**Site:** https://pedrodevroot.github.io/Portifolio/
+
+## Conteúdo
+
+Seções, na ordem da página:
+
+1. **Início**: apresentação e terminal animado.
+2. **Sobre**.
+3. **Experiência**: desenvolvedor de software júnior na **Autaza** (Python, visão computacional, treinamento de redes
+   neurais e automações).
+4. **Mercado de Trabalho**: projetos profissionais pagos, que são o **Plugin NX** (Autaza para a General Motors), o
+   **Studio Barber** (sistema de gestão) e a **Andrafer** (freela). Os dois primeiros são de cliente, com código fechado,
+   e não têm link de repositório.
+5. **Stack**: tecnologias, com destaque para as usadas na Autaza.
+6. **Projetos acadêmicos**: cases da FATEC (Newelog, Bot de Estoque, Akaer e Janosys).
+7. **Formação**: formação, certificados, eventos e produções.
+8. **Contato**.
 
 ## Como rodar
+
+Requisito: Node 22 (a mesma versão do deploy).
 
 ```bash
 npm install
@@ -47,6 +64,8 @@ próprio slice, import relativo. `npm run lint:fsd` confere tudo isso.
 | Tecnologias, ícones e o que é usado na Autaza (`autaza: true`) | `src/shared/config/techs.ts` |
 | Itens do menu e ordem das seções | `src/shared/config/site.ts` |
 | Cores, tipografia e animações | `src/app/styles/index.css` |
+| Logo "PL" (header e rodapé) e favicon | `src/shared/ui/BrandMark.tsx` e `public/favicon.svg` |
+| CV e certificados (PDF) | `public/cv.pdf` e `public/certificados/` |
 
 Ícones das tecnologias: [simple-icons](https://simpleicons.org) (marcas) e [lucide](https://lucide.dev) (quando não há
 logo legível em 16–18px).
@@ -54,5 +73,7 @@ logo legível em 16–18px).
 ## Deploy
 
 - **GitHub Pages** (`.github/workflows/deploy.yml`): a cada push na `main`, build com `base` `/Portifolio/` e cópia de
-  `index.html` para `404.html`.
-- **Raiz de um domínio** (Vercel, Netlify): `VITE_BASE=/ npm run build`.
+  `index.html` para `404.html`. Configuração única no repositório: **Settings → Pages → Source: GitHub Actions**. Para
+  publicar de novo sem mudar código, use **Actions → Run workflow**.
+- **Raiz de um domínio** (Vercel, Netlify): `VITE_BASE=/ npm run build`. O `vercel.json` já redireciona as rotas para o
+  `index.html`.
