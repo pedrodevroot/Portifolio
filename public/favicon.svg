@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Proposta A (Prompt): "P" + cursor de terminal verde, que junto com a haste forma o "L". Sem <text>: não depende de fonte. -->
+  <style>
+    .tile { fill: #1f2328; }
+    .ink { fill: #ffffff; }
+    .cursor { fill: #3fb950; }
+    @media (prefers-color-scheme: dark) {
+      .tile { fill: #161b22; stroke: #30363d; stroke-width: 2px; }
+      .ink { fill: #e6edf3; }
+    }
+  </style>
+  <rect class="tile" x="1" y="1" width="62" height="62" rx="13" />
+  <path class="ink" fill-rule="evenodd" d="M19 11 H34 A10 10 0 0 1 34 31 H25 V45 H19 Z M25 17 V25 H34 A4 4 0 0 0 34 17 Z" />
+  <rect class="cursor" x="19" y="45" width="25" height="6" />
+</svg>

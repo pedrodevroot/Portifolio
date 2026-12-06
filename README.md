@@ -1,134 +1,58 @@
-# Portfólio Acadêmico - Pedro Lucas
+# Portfólio — Pedro Lucas (one-page)
 
-Portfólio pessoal desenvolvido para apresentar projetos, formação e habilidades na área de desenvolvimento web. Conta com uma API REST integrada ao banco de dados e painel administrativo.
+Portfólio em uma única tela: **React 19 + TypeScript + Vite + Tailwind CSS v4**, organizado em
+**Feature-Sliced Design (FSD)**. Visual e animações inspirados em [openbot.run](https://openbot.run/pt), com as cores
+do portfólio: tema claro (branco + verde) e escuro (preto + verde), trocados no botão do topo.
 
----
+Conteúdo baseado no currículo 2026: desenvolvedor de software júnior na **Autaza** (visão computacional), a stack usada
+na Autaza, o **plugin para o Siemens NX** em desenvolvimento e os projetos da FATEC e freelas.
 
-## Tecnologias utilizadas
-
-**Frontend**
-- HTML5, CSS3, JavaScript
-
-**Backend**
-- Node.js
-- Express
-- Prisma ORM
-- SQLite
-
----
-
-## Estrutura do projeto
-
-```
-portfolio/
- ├── index.html          → frontend do portfólio
- ├── css/                → estilos
- ├── js/                 → scripts do frontend
- ├── assets/             → imagens e recursos
- └── server/             → API REST
-      ├── server.js
-      ├── package.json
-      ├── prisma/
-      │    ├── schema.prisma   → modelos do banco
-      │    ├── migrations/     → histórico de migrações
-      │    └── seed.js         → dados iniciais
-      └── portfolio.postman_collection.json
-```
-
----
-
-## Como executar
-
-### Pré-requisitos
-- Node.js instalado
-
-### Passos
+## Como rodar
 
 ```bash
-# 1. Clone o repositório
-git clone https://github.com/pedrodevroot/Portf-lio-Acad-mico.git
-
-# 2. Entre na pasta do servidor
-cd Portf-lio-Acad-mico/server
-
-# 3. Instale as dependências
 npm install
-
-# 4. Crie o banco de dados e rode as migrações
-npx prisma migrate dev
-
-# 5. Popule o banco com os dados iniciais
-npm run seed
-
-# 6. Inicie o servidor
-npm run dev
+npm run dev        # http://localhost:5173
+npm run build      # tsc -b + vite build → dist/
+npm run preview    # http://localhost:4173/Portifolio/  (mesmo caminho do GitHub Pages)
+npm run lint       # ESLint
+npm run lint:fsd   # regras de importação do FSD (scripts/check-fsd.mjs)
 ```
 
-Servidor disponível em: **http://localhost:3000**
+## Estrutura (FSD)
 
-Para o frontend, basta abrir o `index.html` no navegador.
+```
+src/
+├── app/        main.tsx, App.tsx (ThemeProvider + página) e styles/index.css (design system)
+├── pages/      home → a única tela: monta os widgets na ordem das seções
+├── widgets/    blocos da página: site-header, hero, about, experience, professional-projects, stack,
+│               projects, education, contact-cta, site-footer
+├── features/   ações do usuário: toggle-theme, copy-email, project-details (modal do case)
+├── entities/   dados de domínio: profile, experience, education, project (+ ProjectCard)
+└── shared/     config (tecnologias, links do menu), lib (hooks e utilitários) e ui (botões, seção, modal…)
+```
 
----
+Regras: cada camada só importa as de baixo (`app → pages → widgets → features → entities → shared`); de fora, um
+slice é importado só pelo `index.ts` (ex.: `@/entities/project`); `shared` por segmento (`@/shared/ui`); dentro do
+próprio slice, import relativo. `npm run lint:fsd` confere tudo isso.
 
-## Scripts disponíveis (dentro de `server/`)
+## Onde editar o conteúdo
 
-| Comando | Descrição |
-|---|---|
-| `npm run dev` | Inicia o servidor com hot-reload |
-| `npm run seed` | Popula o banco com os dados iniciais |
-| `npm run db:migrate` | Cria uma nova migration após alterar o schema |
-| `npm run db:studio` | Abre interface visual do banco no navegador |
+| O quê | Arquivo |
+| --- | --- |
+| Nome, cargo, empresa, links, e-mail, CV, idiomas | `src/entities/profile/model/profile.ts` |
+| Experiências (atividades e stack) | `src/entities/experience/model/experiences.ts` |
+| Projetos profissionais (Plugin NX, Studio Barber, Andrafer) | `src/entities/project/model/professional-projects.ts` |
+| Projetos acadêmicos (cases) e capas (`public/assets/img`) | `src/entities/project/model/projects.ts` |
+| Formação, certificados, eventos, produções | `src/entities/education/model/education.ts` |
+| Tecnologias, ícones e o que é usado na Autaza (`autaza: true`) | `src/shared/config/techs.ts` |
+| Itens do menu e ordem das seções | `src/shared/config/site.ts` |
+| Cores, tipografia e animações | `src/app/styles/index.css` |
 
----
+Ícones das tecnologias: [simple-icons](https://simpleicons.org) (marcas) e [lucide](https://lucide.dev) (quando não há
+logo legível em 16–18px).
 
-## API REST
+## Deploy
 
-Base URL: `http://localhost:3000`
-
-### Projetos
-
-| Método | Rota | Descrição |
-|---|---|---|
-| GET | `/api/projetos` | Lista todos os projetos |
-| GET | `/api/projetos/:id` | Busca um projeto por ID |
-| POST | `/api/projetos` | Cria um novo projeto |
-| PUT | `/api/projetos/:id` | Atualiza um projeto |
-| DELETE | `/api/projetos/:id` | Remove um projeto |
-
-**Campos:** `nome` (obrigatório), `link` (obrigatório), `imagem`, `descricao`
-
-### Cursos
-
-| Método | Rota | Descrição |
-|---|---|---|
-| GET | `/api/cursos` | Lista todos os cursos |
-| GET | `/api/cursos/:id` | Busca um curso por ID |
-| POST | `/api/cursos` | Cria um novo curso |
-| PUT | `/api/cursos/:id` | Atualiza um curso |
-| DELETE | `/api/cursos/:id` | Remove um curso |
-
-**Campos:** `nome` (obrigatório), `instituicao`, `periodo`
-
-### Formações
-
-| Método | Rota | Descrição |
-|---|---|---|
-| GET | `/api/formacoes` | Lista todas as formações |
-| GET | `/api/formacoes/:id` | Busca uma formação por ID |
-| POST | `/api/formacoes` | Cria uma nova formação |
-| PUT | `/api/formacoes/:id` | Atualiza uma formação |
-| DELETE | `/api/formacoes/:id` | Remove uma formação |
-
-**Campos:** `nome` (obrigatório), `instituicao`, `pdf`
-
----
-
-## Testando no Postman
-
-Importe o arquivo `server/portfolio.postman_collection.json` no Postman — todas as requisições já estão prontas.
-
----
-
-## Contato
-
-- GitHub: [pedrodevroot](https://github.com/pedrodevroot)
+- **GitHub Pages** (`.github/workflows/deploy.yml`): a cada push na `main`, build com `base` `/Portifolio/` e cópia de
+  `index.html` para `404.html`.
+- **Raiz de um domínio** (Vercel, Netlify): `VITE_BASE=/ npm run build`.
