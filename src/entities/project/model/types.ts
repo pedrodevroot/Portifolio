@@ -9,8 +9,18 @@ export interface Tecnologia {
   onde: string
 }
 
+/** Hard skill descrita no projeto: o que foi feito com ela, não só o nome. */
+export interface HardSkill {
+  tech: string
+  nivel: NivelProf
+  /** Como a tecnologia foi usada neste projeto. */
+  uso: string
+}
+
+/** Soft skill no formato STAR, precedida do contexto (as circunstâncias em que ela foi desenvolvida). */
 export interface SoftSkillStar {
   competencia: string
+  contexto: string
   situacao: string
   acao: string
   resultado: string
@@ -51,8 +61,8 @@ export interface ProjetoAPI {
   /** Vazio = o bloco "Minhas contribuições" não aparece. */
   contribuicoes: string[]
   /** Autoavaliação do Pedro (método Fatec). Vazio = a seção não aparece no modal. */
-  hardSkills: { tech: string; nivel: NivelProf }[]
-  /** Casos no formato STAR. Vazio = a seção não aparece no modal. */
+  hardSkills: HardSkill[]
+  /** Contexto + STAR. Vazio = a seção não aparece no modal. */
   softSkills: SoftSkillStar[]
   /** Projeto de cliente com código fechado: sem `github` (o botão não aparece). */
   links: { github?: string; docs?: string; demo?: string }

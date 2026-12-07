@@ -3,7 +3,7 @@ import type { ProjetoAPI } from './types'
 /*
  * Projetos na ordem da tela (mais recentes primeiro). Fontes: README, commits e código de cada repositório
  * (lidos em 02/12/2026). "semestre" = semestre do ano (1º = fev–jun, 2º = ago–dez).
- * Hard skills e soft skills (STAR) são autoavaliação: só preencha com dados do Pedro; vazio esconde a seção.
+ * Hard skills (com o uso no projeto) e soft skills (contexto + STAR) são descritas por projeto, como pede a Fatec.
  */
 export const projetos: ProjetoAPI[] = [
   {
@@ -44,8 +44,62 @@ export const projetos: ProjetoAPI[] = [
         'ou nome, endpoint com status derivado e permissão para o operador, e o modal com "carregar mais", ' +
         'tratamento de estados e foco preso — tudo coberto por testes.',
     ],
-    hardSkills: [],
-    softSkills: [],
+    hardSkills: [
+      {
+        tech: 'React + TypeScript',
+        nivel: 'Com autonomia',
+        uso:
+          'Estrutura inicial do front-end em Feature-Sliced Design, o aviso de baixa utilização no sino e o modal ' +
+          'de histórico de viagens com "carregar mais" e foco preso.',
+      },
+      {
+        tech: 'Docker + Docker Compose',
+        nivel: 'Com autonomia',
+        uso: 'Refatoração do projeto para microsserviços, com um contêiner por serviço orquestrados pelo Compose.',
+      },
+      {
+        tech: 'Java + Spring Boot',
+        nivel: 'Com ajuda',
+        uso:
+          'Endpoints do alerta de baixa utilização e do histórico de viagens, com status derivado e permissão ' +
+          'para o operador.',
+      },
+      {
+        tech: 'PostgreSQL',
+        nivel: 'Com autonomia',
+        uso: 'Índices e consulta paginada por CPF ou nome para o histórico de viagens de cada motorista.',
+      },
+    ],
+    softSkills: [
+      {
+        competencia: 'Responsabilidade de ponta a ponta',
+        contexto:
+          'Projeto integrado do 2º semestre de 2026 com a Newelog, uma transportadora real. Eu trabalhava na Autaza ' +
+          'ao mesmo tempo, e o time dividia as funcionalidades entre front-end, back-end e banco.',
+        situacao:
+          'O histórico de viagens por motorista atravessava todas as camadas: banco, API, permissão e tela. ' +
+          'Dividido entre pessoas, ele corria o risco de ficar com pontas soltas.',
+        acao:
+          'Assumi a funcionalidade inteira: criei os índices, a consulta paginada, o endpoint com permissão para o ' +
+          'operador e o modal, e cobri tudo com testes.',
+        resultado:
+          'A funcionalidade foi entregue completa e testada, sem depender de integrar partes feitas por pessoas ' +
+          'diferentes.',
+      },
+      {
+        competencia: 'Proatividade técnica',
+        contexto:
+          'No começo do projeto, o front-end não tinha uma organização definida e os serviços rodavam juntos, o ' +
+          'que dificultava o trabalho em paralelo do time.',
+        situacao: 'Com mais gente mexendo no mesmo código, a falta de estrutura ia gerar conflitos e retrabalho.',
+        acao:
+          'Montei a estrutura inicial do front-end em Feature-Sliced Design e refatorei a arquitetura para ' +
+          'microsserviços em Docker.',
+        resultado:
+          'Cada parte do sistema passou a ter um lugar definido e um contêiner próprio, e o time ganhou uma base ' +
+          'comum para desenvolver.',
+      },
+    ],
     links: { github: 'https://github.com/pedrodevroot/API-Logistica' },
   },
   {
@@ -82,8 +136,46 @@ export const projetos: ProjetoAPI[] = [
       'Encapsulei o estoque numa API FastAPI: o bot só chega ao banco por ela, em modo somente leitura.',
       'Adicionei ao gerador a validação do SQL antes da execução.',
     ],
-    hardSkills: [],
-    softSkills: [],
+    hardSkills: [
+      {
+        tech: 'Python',
+        nivel: 'Com autonomia',
+        uso: 'Separação do bot do Telegram e do servidor do estoque em arquivos e responsabilidades distintas.',
+      },
+      {
+        tech: 'FastAPI',
+        nivel: 'Com autonomia',
+        uso: 'API somente leitura que encapsula o estoque: o bot só chega ao banco por ela.',
+      },
+      {
+        tech: 'SQL / SQLite',
+        nivel: 'Com autonomia',
+        uso:
+          'Validação do SQL gerado antes de executar: um único SELECT, testado primeiro num SQLite em memória.',
+      },
+      {
+        tech: 'DSPy (Text-to-SQL)',
+        nivel: 'Com ajuda',
+        uso: 'Integração da validação ao módulo que gera o SQL a partir do esquema do banco.',
+      },
+    ],
+    softSkills: [
+      {
+        competencia: 'Pensamento crítico sobre segurança',
+        contexto:
+          'Trabalho da disciplina de Interação Humano-Computador, no 2º semestre de 2026. A ideia era deixar ' +
+          'qualquer pessoa consultar o estoque por texto ou áudio, e um modelo de linguagem escrevia o SQL.',
+        situacao:
+          'Um modelo de linguagem pode errar ou ser induzido a gerar comandos perigosos. Se o SQL fosse direto ' +
+          'para o banco, uma pergunta poderia apagar ou alterar o estoque.',
+        acao:
+          'Separei o bot do servidor do estoque, coloquei o banco atrás de uma API somente leitura e adicionei a ' +
+          'validação do SQL antes da execução.',
+        resultado:
+          'O bot responde em linguagem natural, mas não consegue alterar o estoque, mesmo que o modelo gere um ' +
+          'comando errado.',
+      },
+    ],
     links: { github: 'https://github.com/pedrodevroot/IHC' },
   },
   {
@@ -129,21 +221,57 @@ export const projetos: ProjetoAPI[] = [
         'o back-end, correção do visualizador de PDF e refatorações do projeto e da API.',
     ],
     hardSkills: [
-      { tech: 'Scrum / Product Owner', nivel: 'Com autonomia' },
-      { tech: 'Node.js', nivel: 'Com autonomia' },
-      { tech: 'Prisma', nivel: 'Com autonomia' },
-      { tech: 'React', nivel: 'Com autonomia' },
-      { tech: 'MySQL', nivel: 'Com autonomia' },
+      {
+        tech: 'Scrum / Product Owner',
+        nivel: 'Com autonomia',
+        uso:
+          'Backlog com 21 user stories priorizadas por valor de negócio, critérios DoR/DoD e organização das 3 ' +
+          'sprints.',
+      },
+      {
+        tech: 'Node.js',
+        nivel: 'Com autonomia',
+        uso: 'Migração de categorias e peças para o back-end e refatorações da API, na reta final do projeto.',
+      },
+      {
+        tech: 'Prisma',
+        nivel: 'Com autonomia',
+        uso: 'Modelagem das categorias e peças migradas para o back-end.',
+      },
+      {
+        tech: 'React',
+        nivel: 'Com autonomia',
+        uso: 'Correção do visualizador de PDF das normas e a marca d’água nos downloads.',
+      },
+      {
+        tech: 'MySQL',
+        nivel: 'Com autonomia',
+        uso: 'Persistência das normas, das versões e do histórico de alterações.',
+      },
     ],
     softSkills: [
       {
         competencia: 'Gestão de produto & comunicação',
+        contexto:
+          'Projeto integrado do 1º semestre de 2026 com a Akaer, empresa de engenharia aeroespacial e defesa. Foi a ' +
+          'primeira vez que fiquei no papel de Product Owner, falando com um cliente externo em nome do time.',
         situacao:
           'Como PO, precisava alinhar as expectativas da Akaer (cliente externo) com a capacidade do time em 3 sprints.',
         acao:
           'Priorizei o backlog por valor de negócio, defini critérios de aceitação e mediei as decisões entre cliente e time.',
         resultado:
           'As 3 sprints foram concluídas e o escopo essencial (gestão, busca e controle de acesso de normas) foi entregue.',
+      },
+      {
+        competencia: 'Flexibilidade de papel',
+        contexto:
+          'Na reta final do projeto, em junho de 2026, o backlog estava definido e o que faltava era código: ' +
+          'ajustes que o cliente pedia e partes do sistema ainda incompletas.',
+        situacao: 'Como PO, eu não tinha tarefas de desenvolvimento, mas o time precisava de mais gente programando.',
+        acao:
+          'Além do papel de PO, programei a marca d’água nos downloads, a migração de categorias e peças para o ' +
+          'back-end, a correção do visualizador de PDF e refatorações do projeto e da API.',
+        resultado: 'Essas entregas entraram no produto final apresentado à Akaer.',
       },
     ],
     links: {
@@ -190,16 +318,43 @@ export const projetos: ProjetoAPI[] = [
       'Participei das cerimônias Scrum (planning poker, dailies) ao longo das 3 sprints, versionando via Git.',
     ],
     hardSkills: [
-      { tech: 'Python', nivel: 'Com autonomia' },
-      { tech: 'JavaScript', nivel: 'Com autonomia' },
-      { tech: 'Pandas', nivel: 'Com ajuda' },
-      { tech: 'Flask', nivel: 'Com autonomia' },
-      { tech: 'Plotly', nivel: 'Com ajuda' },
-      { tech: 'Docker', nivel: 'Com autonomia' },
+      {
+        tech: 'Python',
+        nivel: 'Com autonomia',
+        uso: 'Processamento dos dados do censo e a API que serve os dados já tratados.',
+      },
+      {
+        tech: 'JavaScript',
+        nivel: 'Com autonomia',
+        uso: 'Interatividade dos painéis e os filtros por região e por faixa etária.',
+      },
+      {
+        tech: 'Pandas',
+        nivel: 'Com ajuda',
+        uso: 'Limpeza e agregação dos dados brutos do Censo 2022, no Google Colab.',
+      },
+      {
+        tech: 'Flask',
+        nivel: 'Com autonomia',
+        uso: 'Integração do front-end com a API que entrega os dados processados.',
+      },
+      {
+        tech: 'Plotly',
+        nivel: 'Com ajuda',
+        uso: 'Gráficos dinâmicos dos painéis de população por região e faixa etária.',
+      },
+      {
+        tech: 'Docker',
+        nivel: 'Com autonomia',
+        uso: 'Containerização da aplicação para subir o ambiente na AWS.',
+      },
     ],
     softSkills: [
       {
         competencia: 'Trabalho em equipe (Scrum)',
+        contexto:
+          'Primeiro projeto integrado da Fatec, no 2º semestre de 2025, para a Prefeitura de São José dos Campos. ' +
+          'Era a primeira vez que eu trabalhava num time com Scrum, sprints e código versionado em conjunto.',
         situacao:
           'Primeiro Projeto Integrado da Fatec, com o time dividido entre front-end e back-end e entrega em 3 sprints.',
         acao:

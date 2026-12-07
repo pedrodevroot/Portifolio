@@ -11,7 +11,7 @@ type ProjectDetailsDialogProps = {
 
 /**
  * Case completo do projeto num modal (substitui a antiga rota /projetos/:slug):
- * problema → solução → tecnologias (tabela ou texto) → contribuições → hard skills → soft skills (STAR);
+ * problema → solução → tecnologias (tabela ou texto) → contribuições → hard skills (com o uso no projeto) → soft skills (contexto + STAR);
  * blocos vazios não aparecem.
  */
 export function ProjectDetailsDialog({ projeto, onClose }: ProjectDetailsDialogProps) {
@@ -178,11 +178,14 @@ function ProjectDetails({ projeto }: { projeto: ProjetoAPI }) {
       {projeto.hardSkills.length > 0 && (
         <section className="mt-10">
           <BlockTitle icon={<BadgeCheck size={18} className="text-accent" />}>Hard skills do projeto</BlockTitle>
-          <ul className="mt-4 flex flex-wrap gap-2">
+          <ul className="mt-4 grid gap-3 md:grid-cols-2">
             {projeto.hardSkills.map((skill) => (
-              <li key={skill.tech} className="flex items-center gap-2 rounded-pill border border-border bg-surface py-1 pr-1 pl-3">
-                <span className="font-mono text-[13px]">{skill.tech}</span>
-                <LevelBadge nivel={skill.nivel} />
+              <li key={skill.tech} className="card p-4">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="font-mono text-[13px] font-semibold">{skill.tech}</span>
+                  <LevelBadge nivel={skill.nivel} />
+                </div>
+                <p className="mt-2 text-sm text-text-2">{skill.uso}</p>
               </li>
             ))}
           </ul>
@@ -191,12 +194,16 @@ function ProjectDetails({ projeto }: { projeto: ProjetoAPI }) {
 
       {projeto.softSkills.length > 0 && (
         <section className="mt-10">
-          <BlockTitle icon={<Users size={18} className="text-accent" />}>Soft skills (Situação → Ação → Resultado)</BlockTitle>
+          <BlockTitle icon={<Users size={18} className="text-accent" />}>Soft skills (Contexto → Situação → Ação → Resultado)</BlockTitle>
           <div className="mt-4 grid gap-4 md:grid-cols-2">
             {projeto.softSkills.map((star) => (
               <div key={star.competencia} className="card p-6">
                 <h4 className="font-semibold tracking-[-0.01em]">{star.competencia}</h4>
                 <dl className="mt-3 space-y-3 text-sm">
+                  <div>
+                    <dt className="type-eyebrow text-muted">Contexto</dt>
+                    <dd className="mt-1 text-text-2">{star.contexto}</dd>
+                  </div>
                   <div>
                     <dt className="type-eyebrow text-muted">Situação</dt>
                     <dd className="mt-1 text-text-2">{star.situacao}</dd>

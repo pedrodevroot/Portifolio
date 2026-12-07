@@ -59,8 +59,78 @@ export const projetosProfissionais: ProjetoAPI[] = [
       ],
     },
     contribuicoes: [],
-    hardSkills: [],
-    softSkills: [],
+    hardSkills: [
+      {
+        tech: 'Python',
+        nivel: 'Com autonomia',
+        uso:
+          'Toda a lógica do plugin: cada análise, a orquestração do Run Full Inspection (que segue mesmo se uma ' +
+          'análise falhar) e a geração do relatório.',
+      },
+      {
+        tech: 'NXOpen / UF API',
+        nivel: 'Com autonomia',
+        uso:
+          'Ler as faces selecionadas, medir a continuidade G0–G3 nas bordas, aplicar a reflexão zebra e o pente de ' +
+          'curvatura e fotografar cada achado em vistas padronizadas, tudo dentro do Siemens NX.',
+      },
+      {
+        tech: 'Testes automatizados',
+        nivel: 'Com autonomia',
+        uso:
+          'Mais de 400 testes rodando com o NX simulado, para validar as análises sem depender de abrir o NX a ' +
+          'cada mudança.',
+      },
+      {
+        tech: 'HTML / JavaScript',
+        nivel: 'Com autonomia',
+        uso:
+          'Relatório offline e bilíngue (EN/PT), com carrossel de fotos e a marcação de cada achado como Defeito ou ' +
+          'Design.',
+      },
+      {
+        tech: 'Geometria de superfícies Classe A',
+        nivel: 'Com ajuda',
+        uso:
+          'Continuidade G0/G1/G2/G3, curvatura gaussiana e reflexão zebra, aprendidas com os especialistas da GM ' +
+          'para transformar o critério deles em regra do plugin.',
+      },
+    ],
+    softSkills: [
+      {
+        competencia: 'Iniciativa',
+        contexto:
+          'Entrei na Autaza em abril de 2026 como desenvolvedor júnior, na área de visão computacional. A demanda ' +
+          'da General Motors era outra coisa: automatizar a inspeção de superfícies Classe A dentro do Siemens NX, ' +
+          'um software de CAD que eu ainda não programava, num projeto longo (34 semanas) e com entregas validadas ' +
+          'em gates pelos especialistas da GM.',
+        situacao:
+          'O projeto precisava de alguém para desenvolvê-lo. Ele não estava no escopo do que eu fazia e exigia ' +
+          'aprender uma API nova (NXOpen) e um assunto novo (geometria de superfícies).',
+        acao:
+          'Pedi para assumir o projeto. Depois de receber o sim, estudei a NXOpen e as análises que os ' +
+          'especialistas faziam à mão e fui transformando cada uma em uma etapa automática do plugin.',
+        resultado:
+          'Fiquei responsável pelo plugin. Hoje ele roda a inspeção completa com um clique, tem mais de 400 testes ' +
+          'e já passou por 5 gates aprovados pelos especialistas da GM.',
+      },
+      {
+        competencia: 'Comunicação com especialistas',
+        contexto:
+          'Quem sabe o que é defeito numa superfície Classe A são os especialistas da GM, não eu. As tolerâncias ' +
+          'de G0/G1 e a configuração padrão da zebra são critérios deles, e o processo manual mudava conforme quem ' +
+          'inspecionava.',
+        situacao:
+          'Para automatizar a inspeção, eu precisava entender o critério dos especialistas sem tirar deles a ' +
+          'decisão final.',
+        acao:
+          'Usei as tolerâncias e a configuração da GM no plugin e levei cada entrega para validação nos gates. No ' +
+          'relatório, deixei a classificação de cada achado (Defeito ou Design) nas mãos do especialista.',
+        resultado:
+          'O plugin segue o padrão da GM e os especialistas aprovaram os 5 gates. Eles param de operar o software ' +
+          'e passam a fazer só o julgamento técnico.',
+      },
+    ],
     links: {},
   },
   {
@@ -117,8 +187,68 @@ export const projetosProfissionais: ProjetoAPI[] = [
       ],
     },
     contribuicoes: [],
-    hardSkills: [],
-    softSkills: [],
+    hardSkills: [
+      {
+        tech: 'Python + FastAPI',
+        nivel: 'Com autonomia',
+        uso:
+          'API do sistema em camadas (routers, services, repositories e models), com as regras de agenda, ' +
+          'mensalidades, fechamento de atendimento e comissões.',
+      },
+      {
+        tech: 'PostgreSQL + Peewee',
+        nivel: 'Com autonomia',
+        uso: 'Modelagem e persistência de clientes, serviços, estoque e financeiro, no Postgres do Supabase.',
+      },
+      {
+        tech: 'React + TypeScript',
+        nivel: 'Com autonomia',
+        uso:
+          'Telas usadas no balcão, organizadas em Feature-Sliced Design, com Zustand para estado e Tailwind CSS v4 ' +
+          'para estilo.',
+      },
+      {
+        tech: 'Pytest + Docker',
+        nivel: 'Com autonomia',
+        uso:
+          'Testes unitários, de integração e de API num Postgres isolado em Docker, e a entrega do sistema inteiro ' +
+          'num único container multi-stage.',
+      },
+      {
+        tech: 'GitHub (issues e branches)',
+        nivel: 'Com autonomia',
+        uso: 'User stories e sub-issues, com o fluxo de branches sub-issue → US → develop → main.',
+      },
+    ],
+    softSkills: [
+      {
+        competencia: 'Levantamento de requisitos com o cliente',
+        contexto:
+          'Freela para uma barbearia com três barbeiros. Eu era o único desenvolvedor e falava direto com o dono, ' +
+          'que não é da área de tecnologia. A barbearia pagava um aplicativo genérico e adaptava o próprio fluxo a ' +
+          'ele.',
+        situacao:
+          'Eu precisava entender como a barbearia funciona de verdade (agenda, mensalidades, comissões) para não ' +
+          'repetir o problema do aplicativo pago.',
+        acao:
+          'Decidi cada regra de negócio junto com o dono e transformei essas conversas em user stories no GitHub. ' +
+          'Os pedidos que surgiam durante o uso entravam como novas entregas.',
+        resultado:
+          'O sistema substituiu o aplicativo pago e é usado no balcão todos os dias, com as regras da própria ' +
+          'barbearia.',
+      },
+      {
+        competencia: 'Responsabilidade com um sistema em produção',
+        contexto:
+          'Diferente de um trabalho da faculdade, aqui o sistema guarda dados reais de clientes e do financeiro da ' +
+          'barbearia, e eu respondia sozinho por ele.',
+        situacao: 'Rodar os testes contra o banco errado poderia apagar ou corromper dados de produção.',
+        acao:
+          'Separei os testes num Postgres isolado em Docker e criei uma trava que recusa conexão com o banco de ' +
+          'produção.',
+        resultado: 'Os testes rodam a cada mudança sem risco para os dados que a barbearia usa todo dia.',
+      },
+    ],
     links: {},
   },
   {
@@ -154,12 +284,23 @@ export const projetosProfissionais: ProjetoAPI[] = [
       'Implementei a integração que direciona os leads automaticamente para o WhatsApp e o e-mail da empresa.',
     ],
     hardSkills: [
-      { tech: 'JavaScript', nivel: 'Com autonomia' },
-      { tech: 'HTML & CSS', nivel: 'Com autonomia' },
+      {
+        tech: 'JavaScript',
+        nivel: 'Com autonomia',
+        uso: 'Lógica e validação do formulário e o envio do lead para o WhatsApp (wa.me) e para o e-mail da empresa.',
+      },
+      {
+        tech: 'HTML & CSS',
+        nivel: 'Com autonomia',
+        uso: 'Estrutura e estilo da landing page, pensada para levar o visitante direto ao formulário.',
+      },
     ],
     softSkills: [
       {
         competencia: 'Autonomia & comunicação com o cliente',
+        contexto:
+          'Freela no 1º semestre de 2026: uma empresa de ferragens perdia clientes que chegavam pela ' +
+          'internet por canais dispersos. Não havia time nem gerente de projeto, só eu e o cliente.',
         situacao:
           'Projeto freelance em que lidei diretamente com o cliente (empresa de ferragens), sem um time por trás.',
         acao:
